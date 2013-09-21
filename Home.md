@@ -52,6 +52,7 @@ Remember to perform all the tours in order to analize and perform the next tasks
 * After completing the benchmarking tool, execute Scripts/Analize to get the RAW data processed into readable CSVs. Then, you should execute Scripts/CopyData to gather all this information into the lg1 node Summary dir. 
 * If you would like to get charts from all the data obtained, execute Chart-gen/getCharts. The images will be inside Chart-gen/Charts including an UXL (User Experience Level) report.
 * To clean all the RAW and Summary data use cleanBench. No charts will be deleted using this script.
+
 ## Web usage
 Please, get the webapp from php-interface-benchmark in https://code.google.com/r/asherat666-g-liquidgalaxy/. The file change.php may need additional configuration regarding the paths.  
 
