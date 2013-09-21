@@ -57,5 +57,5 @@ Remember to perform all the tours in order to analize and perform the next tasks
 Please, get the webapp from php-interface-benchmark in https://code.google.com/r/asherat666-g-liquidgalaxy/. The file change.php may need additional configuration regarding the paths.  
 
 # Acknowledge
-I will be very glad if you please send me the image files from your benchmarking as I'm studying the behaviour of Google Earth in different hardware specs, including rigs with different nodes (heterogenous rigs).  
+I will be very glad if you please send me the image files from your benchmarking as I'm studying the behaviour of Google Earth in different hardware specs, including rigs with different nodes (heterogenous rigs). The files are located in LG_Benchmarking/Chart-gen/Charts  
 For any question or bug, please send me an email: asherat666@gmail.com
