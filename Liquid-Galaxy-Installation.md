@@ -1,0 +1,118 @@
+* Install Ubuntu Alternate CD (I used 12.04 alternate): http://releases.ubuntu.com/
+ * Mount drive as ext4 with the following options
+  * typical usage = news
+  * label = “drive”
+ * Set names
+  * Machine name (lgX) lg1, lg2, lg3...
+  * Real/complete name = Liquid Galaxy
+  * Username = lg
+  * Group = galaxy
+  * Resulting name in shell > lg@lgX
+* Label filesystems (if you want to clone)
+ * “sudo fdisk -l” to know the name of the partitions
+ * sudo e2label /dev/sdaX “drive” (if wasn’t set in the installation [only for cloning])
+ * sudo swaplabel /dev/sdaY -L swaplg
+ * sudo gedit /etc/fstab
+  * Change UUID with LABEL for every partition
+   * LABEL=drive
+   * LABEL=swaplg
+* Configure eth0 network if not DHCP (personalize as you want)
+ * 192.168.0.3X/24 (Network of the proxyPC)
+ * Gateway = 192.168.0.1 (proxyPC IP)
+ * DNS = 8.8.8.8
+* Update ubuntu
+ * sudo apt-get update
+ * sudo apt-get upgrade
+ * Use update manager
+ * RESTART
+ * Install graphics drivers
+* Install Google Earth
+ * http://www.google.com/earth/index.html
+* Modify /etc/X11/xorg.conf:
+> Section "ServerFlags"
+> Option "blanktime" "0"
+> Option "standbytime" "0"
+> Option "suspendtime" "0"
+> Option "offtime" "0"
+> EndSection
+
+
+
+* Check out Liquid Galaxy Files
+ * apt-get install git
+ * exit (from root)
+ * git clone https://code.google.com/r/asherat666-g-liquidgalaxy/
+ * Execute install-1.sh as root
+ * COPY FILES (use sudo nautilus)
+  * earth -> /home/lg
+  * gnu_linux/home/lg -> /home/lg
+  * Edit files/folders inside /home/lg/dotfiles to put a “.” ahead (hide file).
+   * Copy all inside /home/lg
+  * gnu_linux/[etc,patches,sbin] -> /
+* Execute install-2.sh as root
+* Configure SSH (Take an option)
+ * Copy the files from another node and execute install-ssh.sh as root
+  * Copy from the First Node to the next nodes:
+   * /etc/ssh
+   * ~/.ssh
+   * /root/.ssh
+  * Change permissions:
+   * Execute install-ssh.sh
+ * OR ./tools/clean-ssh.sh (Blank passphrases) to create new ssh keys
+* Edit earth/builds/latest/googleearth (sudo)
+ * Add before the last line of the file the red line
+
+> export LC_NUMERIC=en_US.UTF-8
+> LD_LIBRARY_PATH=.:$LD_LIBRARY_PATH ./googleearth-bin "$@" add
+
+* earth/scripts/run-earth-bin.sh
+ * Edit xdotool, screen size or delete 
+  * (DISPLAY=:0 /usr/bin/xdotool mousemove -screen 0 1910 1190) [depending on LG setup]
+* Hide Left Panel
+ * http://www.liberiangeek.net/2012/04/automatically-hide-unity-launcher-in-ubuntu-12-04-precise-pangolin/
+ * System Settings -> Appearance -> Behaviour
+* Change Brightness & Lock to not lock the screen
+* Change galaxy distribution: /home/lg/etc/shell.conf & /home/lg/personavars.txt
+* Execute startup-script at login
+ * Open Apps at login
+ * Add: bash /home/lg/bin/startup-script.sh
+* [Clone drive](#clone-drive)(OPTIONAL)
+ * WARNING! If you don’t want to clone make sure to have the ssh keys
+* If master -> [Master additional configuration](#master-additional-configuration)
+* Personalize PC’s
+ * Execute /home/lg/bin/personality.sh X as root, where X is the machine number)
+ * Master = 1
+ * Slaves are set in clockwise (lg4 lg5 lg1 lg2 lg3)
+* Reboot
+
+## Clone Drive
+* Start machines to clone with LiveCD
+* (Reiciving) Rx machine - the one where the clone goes to
+ * sudo chmod 777 /dev/sda
+ * Install Pipe viewer
+  * www.ivarch.com/programs/pv.shtml
+   *  Download .RPM
+  * sudo apt-get install alien
+  * sudo alien packet.rpm
+  * double-click generated.deb
+ * netcat -l -p 4778 | pv | dd of=/dev/sda
+* (Transmissor) Tx machine - the one to be cloned
+ * chmod 777 /dev/sda
+ * dd if=/dev/sda | netcat 192.168.0.4 4778
+* Edit /etc/udev/70-persistent.net and delete what's inside to avoid having duplicated eth
+
+
+## Master additional configuration
+* apt-get install  php5 php5-cgi libapache2-mod-php5
+* /* (ADDITIONAL and NOT MANDATORY) sudo apt-get install librsvg2-bin (.svg) build-essential (crear .deb) graphicsmagick-imagemagick-compat (lg-anim) */
+* Install SpaceNavigator http://code.google.com/p/liquid-galaxy/wiki/LinuxSpaceNavigator
+ * Linux: Use NO DRIVERS. It should be running fine!
+ * If it doesn’t work, try to edit driver.ini to erase the sensitivity parameters
+ * You may want to do it permanently, so edit the drivers_template
+ * If it still doesn’t work configure Google Earth to accept external cursors
+* (OPTIONAL) Install MultiBoxing to control all computers with the same mouse+keyboard
+ * http://synergy-foss.org/es/
+ * edit /etc/iptables.conf  to add the port 24800
+ * use my file in GDrive /etc/synergy.conf
+* Install php-interface
+ * Copy php-interface or php-interface-benchmarking in /var/www
