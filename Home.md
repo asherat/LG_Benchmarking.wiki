@@ -1,13 +1,13 @@
 # LG_Benchmarking
-Monitoring and Benchmarking tools for Liquid Galaxy.
-It allows to monitorize Liquid Galaxy while doing a tour, which reads from a txt file in order.
+Monitoring and Benchmarking tools for Liquid Galaxy.  
+It allows to monitorize Liquid Galaxy while doing a tour, which reads from a txt file in order.  
 It shows CPU, Memory, Networking (external, internal [Squid] and synchronization [Viewsyncs]).
 
 # Directory Structure
-LG_Benchmarking/
- Chart-gen/ - contains all required scripts to obtain charts from the benchmark data.
- Others/ - The files inside this folder are miscellaneous or for future purposes
- Scripts/ - The main application scripts
+LG_Benchmarking/  
+ Chart-gen/ - contains all required scripts to obtain charts from the benchmark data.  
+ Others/ - The files inside this folder are miscellaneous or for future purposes  
+ Scripts/ - The main application scripts  
  Tools/ - Additional tools
 
 # Pre-Installation
@@ -31,7 +31,7 @@ You need these applications installed in order to use LG_Benchmarking
 
 # Installation
 Install LG_Benchmarking inside /home/lg/LG_Benchmarking. If it is installed in another folder, please, configure the variables.conf to the new path.  
-Then, inside LG_Benchmarking run copyScripts to copy all the necessary scripts to the other nodes of the LG.
+Then, inside LG_Benchmarking run copyScripts to copy all the necessary scripts to the other nodes of the LG.  
 Now you are ready to use the Benchmarking tools.  
 If you would like to have the web application, please, get it from php-interface-benchmark https://code.google.com/r/asherat666-g-liquidgalaxy/. The file change.php may need additional configuration regarding the paths.
 
