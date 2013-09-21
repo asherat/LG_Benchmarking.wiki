@@ -78,7 +78,7 @@
  * Add: bash /home/lg/bin/startup-script.sh
 * [[Clone drive|liquid-galaxy-installation#clone-drive]](OPTIONAL)
  * WARNING! If you don’t want to clone make sure to have the ssh keys
-* If master -> [Master additional configuration](##master-additional-configuration)
+* If master -> [[Master additional configuration|liquid-galaxy-installation#master-additional-configuration]]
 * Personalize PC’s
  * Execute /home/lg/bin/personality.sh X as root, where X is the machine number)
  * Master = 1
