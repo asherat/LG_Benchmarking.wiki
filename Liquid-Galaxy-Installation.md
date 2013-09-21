@@ -76,7 +76,7 @@
 * Execute startup-script at login
  * Open Apps at login
  * Add: bash /home/lg/bin/startup-script.sh
-* [Clone drive](#clone-drive)(OPTIONAL)
+* [Clone drive](#clone-drive)(OPTIONAL)[[liquid-galaxy-installation#clone-drive|click me]]
  * WARNING! If you don’t want to clone make sure to have the ssh keys
 * If master -> [Master additional configuration](##master-additional-configuration)
 * Personalize PC’s
