@@ -11,6 +11,7 @@ LG_Benchmarking/
  Tools/ - Additional tools
 
 # Pre-Installation
+You need a Liquid Galaxy installation in order to use this tool, if you would like to install it please refer to this page [Liquid Galaxy Installation](Liquid-Galaxy-Installation)
 You need these applications installed in order to use LG_Benchmarking
 
 * In all nodes: tshark
