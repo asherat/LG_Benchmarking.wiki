@@ -29,11 +29,11 @@
 * Install Google Earth
  * http://www.google.com/earth/index.html
 * Modify /etc/X11/xorg.conf:
-> Section "ServerFlags"
-> Option "blanktime" "0"
-> Option "standbytime" "0"
-> Option "suspendtime" "0"
-> Option "offtime" "0"
+> Section "ServerFlags"  
+>  Option "blanktime" "0"  
+>  Option "standbytime" "0"  
+>  Option "suspendtime" "0"  
+>  Option "offtime" "0"  
 > EndSection
 
 
@@ -62,7 +62,7 @@
 * Edit earth/builds/latest/googleearth (sudo)
  * Add before the last line of the file the red line
 
-> export LC_NUMERIC=en_US.UTF-8
+> export LC_NUMERIC=en_US.UTF-8  
 > LD_LIBRARY_PATH=.:$LD_LIBRARY_PATH ./googleearth-bin "$@" add
 
 * earth/scripts/run-earth-bin.sh
@@ -78,7 +78,7 @@
  * Add: bash /home/lg/bin/startup-script.sh
 * [Clone drive](#clone-drive)(OPTIONAL)
  * WARNING! If you don’t want to clone make sure to have the ssh keys
-* If master -> [Master additional configuration](#master-additional-configuration)
+* If master -> [Master additional configuration](##master-additional-configuration)
 * Personalize PC’s
  * Execute /home/lg/bin/personality.sh X as root, where X is the machine number)
  * Master = 1
