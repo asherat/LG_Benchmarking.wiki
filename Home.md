@@ -45,7 +45,7 @@ The file Scripts/queries.txt should be filled with POIs with this pattern "tourn
 # Usage
 Please read the "INSTALLATION and CONFIGURATION" section first before continuing.  
 You have 2 ways of using LG_Benchmarking.
-## Terminal usage
+## Terminal
 * To have an automatized benchmark, run Scripts/fullBenchmark.
 * If you would like to perform a single tour (or maybe repeat it after the fullBenchmark), use /Scripts/Benchmark [tourname] [seconds between jumps] [additional tag] where tourname should be one of the tags from the queries.txt in Scripts (lleida, bcn, Horsens, etc), [seconds between jumps] is the time between each jump and "additional tag" is for differenciate between tours with the same name.  
 Remember to perform all the tours in order to analize and perform the next tasks, like visualizing the results.
@@ -53,7 +53,7 @@ Remember to perform all the tours in order to analize and perform the next tasks
 * If you would like to get charts from all the data obtained, execute Chart-gen/getCharts. The images will be inside Chart-gen/Charts including an UXL (User Experience Level) report.
 * To clean all the RAW and Summary data use cleanBench. No charts will be deleted using this script.
 
-## Web usage
+## Web
 Please, get the webapp from php-interface-benchmark in https://code.google.com/r/asherat666-g-liquidgalaxy/. The file change.php may need additional configuration regarding the paths.  
 
 # Acknowledge
