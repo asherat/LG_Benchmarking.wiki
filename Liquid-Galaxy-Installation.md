@@ -99,7 +99,7 @@
 * (Transmissor) Tx machine - the one to be cloned
  * chmod 777 /dev/sda
  * dd if=/dev/sda | netcat 192.168.0.4 4778
-* Edit /etc/udev/70-persistent.net and delete what's inside to avoid having duplicated eth
+* Edit /etc/udev/rules/70-persistent-net.rules and delete what's inside to avoid having duplicated eth
 
 
 ## Master additional configuration
