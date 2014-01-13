@@ -42,6 +42,9 @@ The file Scripts/tours.txt contains a list of tours for Scripts/fullBenchmark to
 To input tours inside tours.txt do it as follows: "[tourname] [seconds between jumps] [additional tag]" (E.G: Horsens 30 -s), where 'tourname' is the first name before '@' of an entry in Scripts/queries.txt and Additional_tag is a tag to differenciate between tours of the same name, like those with same name and different time between jumps in seconds. WARNING!: Right now the only accepted tag is -s because of the Chart-gen input file names.  
 The file Scripts/queries.txt should be filled with POIs with this pattern "tourname@@<query.txt input>" or "tourname@POI_name@<query.txt input>". You can create new rows using the Tools/kml2query.sh tool and copying it into queries.txt. To create easy tours read the kml2query file.
 
+## Squid Proxy Cache
+In order to disable the cache, add "cache deny all" to /etc/squid3/squid.conf
+
 # Usage
 Please read the "INSTALLATION and CONFIGURATION" section first before continuing.  
 You have 2 ways of using LG_Benchmarking.
