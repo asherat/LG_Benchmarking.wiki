@@ -51,7 +51,7 @@
     * /etc/ssh
     * ~/.ssh
     * /root/.ssh
-    * Execute install-ssh.sh
+* Execute install-ssh.sh
 * Edit earth/builds/latest/googleearth (sudo)
  * Add the next line just before the last line of the file 
  
