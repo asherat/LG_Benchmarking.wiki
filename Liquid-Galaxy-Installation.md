@@ -1,22 +1,24 @@
 * Install Ubuntu Alternate CD (I used 12.04 alternate): http://releases.ubuntu.com/
  * Mount drive as ext4 with the following options
-  * typical usage = news
-  * label = “drive”
+   * typical usage = news
+   * label = “drive”
  * Set names
-  * Machine name (lgX) lg1, lg2, lg3...
-  * Real/complete name = Liquid Galaxy
-  * Username = lg
-  * Group = galaxy
-  * Resulting name in shell > lg@lgX
-* Label filesystems (if you want to clone)
- * “sudo fdisk -l” to know the name of the partitions
- * sudo e2label /dev/sdaX “drive” (if wasn’t set in the installation [only for cloning])
- * sudo swaplabel /dev/sdaY -L swaplg
+   * Machine name (lgX) lg1, lg2, lg3...
+   * Real/complete name = Liquid Galaxy
+   * Username = lg
+   * Group = galaxy
+   * Resulting name in shell > lg@lgX
+ * Finish Installation
+* (OPTIONAL: IF YOU WANT TO CLONE) Label filesystems
+ * “sudo fdisk -l” to know the name of the ext4 and swap partitions
+ * if label wasn’t set in the installation
+   * sudo e2label /dev/sdaX “drive” (where sdaX is the ext4 partition)
+ * sudo swaplabel /dev/sdaY -L swaplg (where sdaY is the swap partition)
  * sudo gedit /etc/fstab
-  * Change UUID with LABEL for every partition
-   * LABEL=drive
-   * LABEL=swaplg
-* Configure eth0 network if not DHCP (personalize as you want)
+   * Change UUID with LABEL for every partition
+     * LABEL=drive
+      * LABEL=swaplg
+* Configure eth0 network if not DHCP (configure as needed)
  * 192.168.0.3X/24 (Network of the proxyPC)
  * Gateway = 192.168.0.1 (proxyPC IP)
  * DNS = 8.8.8.8
@@ -26,58 +28,54 @@
  * Use update manager
  * RESTART
  * Install graphics drivers
+ * RESTART
 * Install Google Earth
  * http://www.google.com/earth/index.html
 * Modify /etc/X11/xorg.conf:
-> Section "ServerFlags"  
->  Option "blanktime" "0"  
->  Option "standbytime" "0"  
->  Option "suspendtime" "0"  
->  Option "offtime" "0"  
-> EndSection
-
-
+ > Section "ServerFlags"  
+ >  Option "blanktime" "0"  
+ >  Option "standbytime" "0"  
+ >  Option "suspendtime" "0"  
+ >  Option "offtime" "0"  
+ > EndSection
 
 * Check out Liquid Galaxy Files
- * apt-get install git
- * exit (from root)
- * git clone https://code.google.com/r/asherat666-g-liquidgalaxy/
+ * sudo apt-get install git
+ * as user: git clone https://code.google.com/r/asherat666-g-liquidgalaxy/
  * Execute install-1.sh as root
- * COPY FILES (use sudo nautilus)
-  * earth -> /home/lg
-  * gnu_linux/home/lg -> /home/lg
-  * Edit files/folders inside /home/lg/dotfiles to put a “.” ahead (hide file).
-   * Copy all inside /home/lg
-  * gnu_linux/[etc,patches,sbin] -> /
+ * COPY FILES (use sudo nautilus and make sure to copy as root, for example: using 2 windows of nautilus with root)
+   * earth -> /home/lg/
+    * gnu_linux/home/lg/* -> /home/lg
+     * Edit files and folders inside /home/lg/dotfiles/* to put a “.” ahead (to hide file)
+       * /home/lg/dotfiles/* -> /home/lg/*
+    * gnu_linux/[etc,patches,sbin] -> /
 * Execute install-2.sh as root
 * Configure SSH (Take an option)
  * Copy the files from another node and execute install-ssh.sh as root
-  * Copy from the First Node to the next nodes:
-   * /etc/ssh
-   * ~/.ssh
-   * /root/.ssh
-  * Change permissions:
-   * Execute install-ssh.sh
- * OR ./tools/clean-ssh.sh (Blank passphrases) to create new ssh keys
+   * Create new ssh keys by executing tools/clean-ssh.sh as root (Blank passphrases)
+   * OR
+   * Copy from one node to the other nodes:
+     * /etc/ssh
+     * ~/.ssh
+     * /root/.ssh
+     * Execute install-ssh.sh
 * Edit earth/builds/latest/googleearth (sudo)
- * Add before the last line of the file the red line
+ * Add the next line just before the last line of the file
 
-> export LC_NUMERIC=en_US.UTF-8  
-> LD_LIBRARY_PATH=.:$LD_LIBRARY_PATH ./googleearth-bin "$@" add
+   > export LC_NUMERIC=en_US.UTF-8  
 
-* earth/scripts/run-earth-bin.sh
+* edit earth/scripts/run-earth-bin.sh (if needed)
  * Edit xdotool, screen size or delete 
-  * (DISPLAY=:0 /usr/bin/xdotool mousemove -screen 0 1910 1190) [depending on LG setup]
+   * (DISPLAY=:0 /usr/bin/xdotool mousemove -screen 0 1910 1190) [depending on LG setup]
 * Hide Left Panel
  * http://www.liberiangeek.net/2012/04/automatically-hide-unity-launcher-in-ubuntu-12-04-precise-pangolin/
- * System Settings -> Appearance -> Behaviour
+   * System Settings -> Appearance -> Behaviour
 * Change Brightness & Lock to not lock the screen
 * Change galaxy distribution: /home/lg/etc/shell.conf & /home/lg/personavars.txt
 * Execute startup-script at login
  * Open Apps at login
  * Add: bash /home/lg/bin/startup-script.sh
 * [[Clone drive|liquid-galaxy-installation#clone-drive]](OPTIONAL)
- * WARNING! If you don’t want to clone make sure to have the ssh keys
 * If master -> [[Master additional configuration|liquid-galaxy-installation#master-additional-configuration]]
 * Personalize PC’s
  * Execute /home/lg/bin/personality.sh X as root, where X is the machine number)
@@ -90,16 +88,16 @@
 * (Reiciving) Rx machine - the one where the clone goes to
  * sudo chmod 777 /dev/sda
  * Install Pipe viewer
-  * www.ivarch.com/programs/pv.shtml
-   *  Download .RPM
-  * sudo apt-get install alien
-  * sudo alien packet.rpm
-  * double-click generated.deb
+    * www.ivarch.com/programs/pv.shtml
+      * Download .RPM
+    * sudo apt-get install alien
+    * sudo alien packet.rpm
+    * double-click generated.deb
  * netcat -l -p 4778 | pv | dd of=/dev/sda
 * (Transmissor) Tx machine - the one to be cloned
  * chmod 777 /dev/sda
  * dd if=/dev/sda | netcat 192.168.0.4 4778
-* Edit /etc/udev/rules/70-persistent-net.rules and delete what's inside to avoid having duplicated eth
+* Edit /etc/udev/rules/70-persistent-net.rules and delete what's inside to avoid having duplicated eth0
 
 
 ## Master additional configuration
