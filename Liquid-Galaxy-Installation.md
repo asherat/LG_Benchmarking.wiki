@@ -29,18 +29,11 @@
  * RESTART
  * Install graphics drivers
  * RESTART
-* Modify /etc/X11/xorg.conf:
- > Section "ServerFlags"  
- >  Option "blanktime" "0"  
- >  Option "standbytime" "0"  
- >  Option "suspendtime" "0"  
- >  Option "offtime" "0"  
- > EndSection
-
 * Install needed applications
  * sudo apt-get install git chromium-browser nautilus
 * Install Google Earth
  * http://www.google.com/earth/index.html
+* DO NOT REBOOT PAST THIS STEP UNTIL ASKED!
 * Check out Liquid Galaxy Files
  * as user: git clone https://code.google.com/r/asherat666-g-liquidgalaxy/
  * Execute install-1.sh as root
@@ -50,7 +43,7 @@
      * Edit files and folders inside /home/lg/dotfiles/* to put a “.” ahead (to hide file)
        * /home/lg/dotfiles/* -> /home/lg/*
     * gnu_linux/[etc,patches,sbin] -> /
-* Execute install-2.sh as root
+ * Execute install-2.sh as root
 * Configure SSH (Take an option)
  * Create new ssh keys by executing tools/clean-ssh.sh as root (Blank passphrases)
  * OR
@@ -60,17 +53,24 @@
     * /root/.ssh
     * Execute install-ssh.sh
 * Edit earth/builds/latest/googleearth (sudo)
- * Add the next line just before the last line of the file
-
+ * Add the next line just before the last line of the file 
+ 
    > export LC_NUMERIC=en_US.UTF-8  
-
 * edit earth/scripts/run-earth-bin.sh (if needed)
- * Edit xdotool, screen size or delete 
-   * (DISPLAY=:0 /usr/bin/xdotool mousemove -screen 0 1910 1190) [depending on LG setup]
+ * Edit the next line's screen size or delete it enterely.
+   * (DISPLAY=:0 /usr/bin/xdotool mousemove -screen 0 1910 1190) [depending on LG screen's setup]
 * Hide Left Panel
  * http://www.liberiangeek.net/2012/04/automatically-hide-unity-launcher-in-ubuntu-12-04-precise-pangolin/
    * System Settings -> Appearance -> Behaviour
 * Change Brightness & Lock to not lock the screen
+* Modify /etc/X11/xorg.conf to force awake status:
+
+ > Section "ServerFlags"  
+ >  Option "blanktime" "0"  
+ >  Option "standbytime" "0"  
+ >  Option "suspendtime" "0"  
+ >  Option "offtime" "0"  
+ > EndSection
 * Change galaxy distribution: /home/lg/etc/shell.conf & /home/lg/personavars.txt
 * Execute startup-script at login
  * Open Apps at login
