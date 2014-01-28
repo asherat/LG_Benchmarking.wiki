@@ -29,8 +29,6 @@
  * RESTART
  * Install graphics drivers
  * RESTART
-* Install Google Earth
- * http://www.google.com/earth/index.html
 * Modify /etc/X11/xorg.conf:
  > Section "ServerFlags"  
  >  Option "blanktime" "0"  
@@ -39,8 +37,11 @@
  >  Option "offtime" "0"  
  > EndSection
 
+* Install needed applications
+ * sudo apt-get install git chromium-browser nautilus
+* Install Google Earth
+ * http://www.google.com/earth/index.html
 * Check out Liquid Galaxy Files
- * sudo apt-get install git
  * as user: git clone https://code.google.com/r/asherat666-g-liquidgalaxy/
  * Execute install-1.sh as root
  * COPY FILES (use sudo nautilus and make sure to copy as root, for example: using 2 windows of nautilus with root)
@@ -51,14 +52,13 @@
     * gnu_linux/[etc,patches,sbin] -> /
 * Execute install-2.sh as root
 * Configure SSH (Take an option)
- * Copy the files from another node and execute install-ssh.sh as root
-   * Create new ssh keys by executing tools/clean-ssh.sh as root (Blank passphrases)
-   * OR
-   * Copy from one node to the other nodes:
-     * /etc/ssh
-     * ~/.ssh
-     * /root/.ssh
-     * Execute install-ssh.sh
+ * Create new ssh keys by executing tools/clean-ssh.sh as root (Blank passphrases)
+ * OR
+ * Copy from the ssh-configured node to the other nodes:
+    * /etc/ssh
+    * ~/.ssh
+    * /root/.ssh
+    * Execute install-ssh.sh
 * Edit earth/builds/latest/googleearth (sudo)
  * Add the next line just before the last line of the file
 
