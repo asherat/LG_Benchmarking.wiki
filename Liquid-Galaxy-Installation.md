@@ -47,7 +47,7 @@
 * Configure SSH (Take an option)
  * Create new ssh keys by executing tools/clean-ssh.sh as root (Blank passphrases)
  * OR
- * Copy from the ssh-configured node to the other nodes:
+ * Copy from the ssh-configured node to the other nodes as root:
     * /etc/ssh
     * ~/.ssh
     * /root/.ssh
@@ -63,7 +63,7 @@
  * http://www.liberiangeek.net/2012/04/automatically-hide-unity-launcher-in-ubuntu-12-04-precise-pangolin/
    * System Settings -> Appearance -> Behaviour
 * Change Brightness & Lock to not lock the screen
-* Modify /etc/X11/xorg.conf to force awake status:
+* Add the next lines to /etc/X11/xorg.conf to force awake status:
 
  > Section "ServerFlags"  
  >  Option "blanktime" "0"  
