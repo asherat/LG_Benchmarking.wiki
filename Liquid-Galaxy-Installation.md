@@ -38,11 +38,11 @@
  * as user: git clone https://code.google.com/r/asherat666-g-liquidgalaxy/
  * Execute install-1.sh as root
  * COPY FILES (use sudo nautilus and make sure to copy as root, for example: using 2 windows of nautilus with root)
-   * earth -> /home/lg/
-    * gnu_linux/home/lg/* -> /home/lg
+   * asherat666-g-liquidgalaxy/earth -> /home/lg/
+    * asherat666-g-liquidgalaxy/gnu_linux/home/lg/* -> /home/lg
      * Edit files and folders inside /home/lg/dotfiles/* to put a “.” ahead (to hide file)
        * /home/lg/dotfiles/* -> /home/lg/*
-    * gnu_linux/[etc,patches,sbin] -> /
+    * asherat666-g-liquidgalaxy/gnu_linux/[etc,patches,sbin] -> /
  * Execute install-2.sh as root
 * Configure SSH (Take an option)
  * Create new ssh keys by executing tools/clean-ssh.sh as root (Blank passphrases)
