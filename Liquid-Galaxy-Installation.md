@@ -114,3 +114,4 @@
  * use my file in GDrive /etc/synergy.conf
 * Install php-interface
  * Copy php-interface or php-interface-benchmarking in /var/www
+ * Execute "chown root:root /home/lg/chown_tmp_query; chmod +s /home/lg/chown_tmp_query" as root
