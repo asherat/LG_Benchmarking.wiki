@@ -5,13 +5,16 @@ It shows CPU, Memory, Networking (external, internal [Squid] and synchronization
 
 # Directory Structure
 LG_Benchmarking/  
+ 3dCharts-Gen/ - Generates a 3D chart from the data obtained  
  Chart-gen/ - contains all required scripts to obtain charts from the benchmark data.  
  Others/ - The files inside this folder are miscellaneous or for future purposes  
  Scripts/ - The main application scripts  
- Tools/ - Additional tools
+ Tools/ - Additional tools  
+ UXL-gen/ - Get UXL(User eXperience Level) from a node or the average
 
 # Pre-Installation
 You need a Liquid Galaxy installation in order to use this tool, if you would like to install it please refer to this page [[Liquid Galaxy Installation|Liquid-Galaxy-Installation]]  
+
 You need these applications installed in order to use LG_Benchmarking
 
 * In all nodes: tshark
@@ -36,11 +39,11 @@ Now you are ready to use the Benchmarking tools.
 If you would like to have the web application, please, get it from php-interface-benchmark https://code.google.com/r/asherat666-g-liquidgalaxy/. The file change.php may need additional configuration regarding the paths.
 
 # Configuration
-If LG_Benchmarking is installed in another folder that /home/lg/LG_Benchmarking, please, configure the variables.conf to the new path  
+If LG_Benchmarking is installed in another folder that /home/lg/LG_Benchmarking, please, configure the variables.conf to the new path.  
 If ~/personavars is not available in every node's HOME directory or the file is in another path, please, check Chart-gen/config.gnu to adjust the number of nodes 'n'.  
-The file Scripts/tours.txt contains a list of tours for Scripts/fullBenchmark to do. You can change this list to perform other tour-tests that are included in the Scripts/queries.txt file.  
-To input tours inside tours.txt do it as follows: "[tourname] [seconds between jumps] [additional tag]" (E.G: Horsens 30 -s), where 'tourname' is the first name before '@' of an entry in Scripts/queries.txt and Additional_tag is a tag to differenciate between tours of the same name, like those with same name and different time between jumps in seconds. WARNING!: Right now the only accepted tag is -s because of the Chart-gen input file names.  
-The file Scripts/queries.txt should be filled with POIs with this pattern "tourname@@<query.txt input>" or "tourname@POI_name@<query.txt input>". You can create new rows using the Tools/kml2query.sh tool and copying it into queries.txt. To create easy tours read the kml2query file.
+The file Scripts/tours.txt contains a list of tours to be done by Scripts/fullBenchmark. You can change this list to perform other tour-tests that are included in the Scripts/queries.txt file.  
+To input tours inside tours.txt do it as follows: "[tourname] [timingJump] -[timingJump]" where 'tourname' is the first name before '@' of an entry in Scripts/queries.txt and timingJump is the time between each point of the tour.  
+The file Scripts/queries.txt should be filled with POIs with this pattern "tourname@@<query.txt input>" or "tourname@POI_name@<query.txt input>". You can input new POIs using the Tools/kml2query.sh tool to extract the POIs from a doc.kml inside a kmz file and copying it into queries.txt. To create easy tours read the kml2query file.
 
 ## Squid Proxy Cache
 In order to disable the cache, add "cache deny all" to /etc/squid3/squid.conf
@@ -49,16 +52,18 @@ In order to disable the cache, add "cache deny all" to /etc/squid3/squid.conf
 Please read the "INSTALLATION and CONFIGURATION" section first before continuing.  
 You have 2 ways of using LG_Benchmarking.
 ## Terminal
-* To have an automatized benchmark, run Scripts/fullBenchmark.
-* If you would like to perform a single tour (or maybe repeat it after the fullBenchmark), use /Scripts/Benchmark [tourname] [seconds between jumps] [additional tag] where tourname should be one of the tags from the queries.txt in Scripts (lleida, bcn, Horsens, etc), [seconds between jumps] is the time between each jump and "additional tag" is for differenciate between tours with the same name.  
-Remember to perform all the tours in order to analize and perform the next tasks, like visualizing the results.
-* After completing the benchmarking tool, execute Scripts/Analize to get the RAW data processed into readable CSVs. Then, you should execute Scripts/CopyData to gather all this information into the lg1 node Summary dir. 
-* If you would like to get charts from all the data obtained, execute Chart-gen/getCharts. The images will be inside Chart-gen/Charts including an UXL (User Experience Level) report.
+* To have an automatized benchmark, edit tours.txt and run Scripts/fullBenchmark.sh
+* If you would like to perform a single tour use /Scripts/Benchmark [tourname] [timingJump] -[timingJump] where tourname should be one of the tags from the queries.txt in Scripts (lleida, bcn, Horsens, etc) and [timingJump] is the time between each jump
+* After completing the benchmarking tool, execute Scripts/Analize.sh to get the RAW data processed into readable CSVs in every node. Then, you should execute Scripts/CopyData.sh to gather all this information into the lg1 node Summary dir. 
+* If you would like to get charts from all the data obtained, execute getAll.sh. The images will be inside Charts including an UXL (User Experience Level) report.
+* You also can generate 3D charts by specifying a dir when running getAll.sh. Look at this USAGE script for more info.
 * To clean all the RAW and Summary data use cleanBench. No charts will be deleted using this script.
 
 ## Web
-Please, get the webapp from php-interface-benchmark in https://code.google.com/r/asherat666-g-liquidgalaxy/. The file change.php may need additional configuration regarding the paths.  
+<s>Please, get the webapp from php-interface-benchmark in https://code.google.com/r/asherat666-g-liquidgalaxy/. The file change.php may need additional configuration regarding the paths. </s>  
+Because of the new Release, a new version of the web-application must be done.  
+Sorry for the incovenience.
 
 # Acknowledge
-I will be very glad if you please send me the image files from your benchmarking as I'm studying the behaviour of Google Earth in different hardware specs, including rigs with different nodes (heterogenous rigs). The files are located in LG_Benchmarking/Chart-gen/Charts  
+I will be very glad if you please send me the image files, averages and hardware specifications from your benchmarking as I'm studying the behaviour of Google Earth in different hardware specs, including rigs with different types of node (heterogenous rigs) and different number of nodes (scalability).  
 For any question or bug, please send me an email: asherat666@gmail.com
