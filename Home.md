@@ -55,6 +55,7 @@ You have 2 ways of using LG_Benchmarking.
 * To have an automatized benchmark, edit tours.txt and run Scripts/fullBenchmark.sh
 * If you would like to perform a single tour use /Scripts/Benchmark [tourname] [timingJump] -[timingJump] where tourname should be one of the tags from the queries.txt in Scripts (lleida, bcn, Horsens, etc) and [timingJump] is the time between each jump
 * After completing the benchmarking tool, execute Scripts/Analize.sh to get the RAW data processed into readable CSVs in every node. Then, you should execute Scripts/CopyData.sh to gather all this information into the lg1 node Summary dir. 
+* Copy the Summary dir to Data/[dirname]
 * If you would like to get charts from all the data obtained, execute getAll.sh. The images will be inside Charts including an UXL (User Experience Level) report.
 * You also can generate 3D charts by specifying a dir when running getAll.sh. Look at this USAGE script for more info.
 * To clean all the RAW and Summary data use cleanBench. No charts will be deleted using this script.
