@@ -28,9 +28,10 @@ You need these applications installed in order to use LG_Benchmarking
  * setcap cap_net_raw,cap_net_admin=eip /usr/bin/dumpcap
 
 * Master Only:
- * libcairo libpango libwxgtk (gnuplot libraries)
- * gnuplot 4.6. Download it from http://www.gnuplot.info/ (Needed for the Chart-gen)
- * sox (Needed for the finishing sound)
+ * sox (Needed for the finishing sound of the benchmark)
+ * Install GNUPlot (To create Charts)
+   * Install Gnuplot libraries: libcairo2-dev libpango1.0-dev libwxgtk2.8-dev 
+   * Get gnuplot 4.6 from http://www.gnuplot.info/ then ./configure; ./make; ./make install
 
 # Installation
 Install LG_Benchmarking inside /home/lg/LG_Benchmarking. If it is installed in another folder, please, configure the variables.conf to the new path.  
