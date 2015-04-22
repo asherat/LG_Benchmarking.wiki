@@ -87,7 +87,7 @@
     * www.ivarch.com/programs/pv.shtml
       * Download .RPM
     * sudo apt-get install alien
-    * sudo alien packet.rpm
+    * sudo alien pv-1.6.X.rpm
     * double-click generated.deb
  * netcat -l -p 4778 | pv | dd of=/dev/sda
 * (Transmissor) Tx machine - the one to be cloned
