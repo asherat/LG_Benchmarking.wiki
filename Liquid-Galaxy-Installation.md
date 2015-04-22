@@ -92,7 +92,7 @@
  * netcat -l -p 4778 | pv | dd of=/dev/sda
 * (Transmissor) Tx machine - the one to be cloned
  * chmod 777 /dev/sda
- * dd if=/dev/sda | netcat 192.168.0.4 4778
+ * dd if=/dev/sda | netcat 192.168.0.X 4778 (use 192.168.0.255 for broadcast)
 * Edit /etc/udev/rules/70-persistent-net.rules and delete what's inside to avoid having duplicated eth0
 
 
