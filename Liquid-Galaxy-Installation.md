@@ -81,7 +81,7 @@
 
 ## Clone Drive
 * Start machines to clone with LiveCD
-* (Reiciving) Rx machine - the one where the clone goes to
+* (Receiving) Rx machine - the one where the clone goes to
  * sudo chmod 777 /dev/sda
  * Install Pipe viewer
     * www.ivarch.com/programs/pv.shtml
